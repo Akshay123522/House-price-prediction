@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>House Price Prediction</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background:#f4f4f4;
+        }
+
+        .container{
+            width:500px;
+            margin:auto;
+            margin-top:40px;
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            box-shadow:0px 0px 10px gray;
+        }
+
+        input, select{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+        }
+
+        button{
+            margin-top:20px;
+            padding:10px;
+            width:100%;
+            background:blue;
+            color:white;
+            border:none;
+            border-radius:5px;
+            font-size:16px;
+        }
+
+        h2{
+            color:green;
+            text-align:center;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>House Price Prediction</h1>
+
+    <form action="/predict" method="POST">
+
+        <input type="number" name="OverallQual" placeholder="Overall Quality">
+
+        <input type="number" name="GrLivArea" placeholder="Ground Living Area">
+
+        <input type="number" name="GarageCars" placeholder="Garage Cars">
+
+        <input type="number" name="TotalBsmtSF" placeholder="Basement Area">
+
+        <input type="number" name="FullBath" placeholder="Full Bathrooms">
+
+        <select name="MSZoning">
+            <option value="RL">RL</option>
+            <option value="RM">RM</option>
+            <option value="FV">FV</option>
+        </select>
+
+        <select name="Utilities">
+            <option value="AllPub">AllPub</option>
+        </select>
+
+        <select name="BldgType">
+            <option value="1Fam">1Fam</option>
+            <option value="Twnhs">Twnhs</option>
+        </select>
+
+        <select name="Heating">
+            <option value="GasA">GasA</option>
+            <option value="GasW">GasW</option>
+        </select>
+
+        <select name="KitchenQual">
+            <option value="Ex">Excellent</option>
+            <option value="Gd">Good</option>
+            <option value="TA">Typical</option>
+        </select>
+
+        <select name="SaleCondition">
+            <option value="Normal">Normal</option>
+            <option value="Abnorml">Abnormal</option>
+        </select>
+
+        <select name="LandSlope">
+            <option value="Gtl">Gentle</option>
+            <option value="Mod">Moderate</option>
+        </select>
+
+        <button type="submit">
+            Predict House Price
+        </button>
+
+    </form>
+
+    <h2>
+        {{ prediction_text }}
+    </h2>
+
+</div>
+
+</body>
+</html>
